@@ -29,7 +29,17 @@ const nextConfig: NextConfig = {
     ],
   },
   // removing this will lead to preview issues within ideavo iframe.
-  allowedDevOrigins: ['**.app', '**.dev', '**.ai'],
+  allowedDevOrigins: [
+    '**.app',
+    '**.dev',
+    '**.ai',
+    'e2b.app',
+    '**.e2b.app',
+    'agent37.app',
+    '**.agent37.app',
+    'on.boat.dev',
+    '**.on.boat.dev',
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },

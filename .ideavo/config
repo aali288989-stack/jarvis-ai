@@ -1,0 +1,67 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Root Dependencies",
+      "command": "bun install --frozen-lockfile"
+    },
+    {
+      "name": "Install JARVIS Dependencies",
+      "command": "bun install --cwd jarvis-ai"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Type Check",
+      "command": "bun run typecheck"
+    }
+  ],
+  "buildSteps": [
+    {
+      "name": "Build Project",
+      "command": "bun run build"
+    }
+  ],
+  "runStep": [
+    {
+      "name": "Run Dev Server",
+      "command": "bun run dev --port 4000",
+      "port": 4000
+    }
+  ],
+  "deploySteps": [
+    {
+      "name": "Build Project",
+      "command": "bun run build"
+    },
+    {
+      "name": "Start Server",
+      "command": "bun run start --port 4000"
+    }
+  ],
+  "cleanupFiles": [
+    ".next",
+    "node_modules",
+    "next-env.d.ts",
+    "tsconfig.tsbuildinfo",
+    "*.tsbuildinfo",
+    ".turbo",
+    "ideavo-server.log",
+    "ideavo-build.log",
+    ".next-docs",
+    "jarvis-ai/node_modules",
+    "jarvis-ai/bun.lock"
+  ],
+  "packageManager": "bun",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    },
+    {
+      "name": "jarvis-ai",
+      "path": "jarvis-ai/.env"
+    }
+  ]
+}
