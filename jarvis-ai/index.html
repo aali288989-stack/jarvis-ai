@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="JARVIS AI — Stage 1 frontend prototype. Local demo only; no AI provider, cloud sync or live market data is connected.">
+<title>JARVIS AI — Stage 1 Prototype</title>
+<link rel="icon" href="assets/face.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="app">
+  <nav id="side" aria-label="Sections" aria-hidden="true" inert></nav>
+  <div id="scrim" hidden></div>
+  <header>
+    <button class="ib" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="side"></button>
+    <svg class="logo" viewBox="0 0 60 40" aria-hidden="true"><path fill="#c4101d" stroke="#ef3340" stroke-width="1.5" d="M14 34a9 9 0 0 1-1-17.8A11 11 0 0 1 33 9a10 10 0 0 1 17 8 8 8 0 0 1-2 16.5 8 8 0 0 1-12 1.2A10 10 0 0 1 14 34z"/></svg>
+    <div class="g">
+      <b>JARVIS <em>AI</em></b>
+      <small>The Ultimate AI Companion</small>
+    </div>
+    <span id="hconn" class="statuschip sc-off" title="No AI provider is configured in Stage 1">Not Connected</span>
+    <button class="ib" id="gsearch" aria-label="Search the whole app"></button>
+    <button class="ib crown" id="crown" data-a="premium" aria-label="Premium status: not active"></button>
+    <button class="ib" id="bell" aria-label="Notifications"></button>
+    <button class="ib" id="gear" aria-label="Settings"></button>
+    <span id="hav"></span>
+  </header>
+  <main id="main"></main>
+  <div id="bar"></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+
+<dialog id="sdlg" aria-labelledby="sdlgT">
+  <div class="row" style="justify-content:space-between">
+    <h3 id="sdlgT" style="margin:0">Search JARVIS</h3>
+    <button type="button" class="btn ghost sm" id="sdlgX">Close</button>
+  </div>
+  <label class="fld"><span>Search tasks, notes, memory, research, content, journal and chats</span>
+    <input id="sq" type="search" placeholder="Type at least 2 characters" autocomplete="off">
+  </label>
+  <div id="sres" class="searchres" aria-live="polite"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="engine/errors.js" defer></script>
+<script src="engine/api.js" defer></script>
+<script src="engine/router.js" defer></script>
+<script src="engine/executor.js" defer></script>
+<script src="engine/context.js" defer></script>
+<script src="engine/memory.js" defer></script>
+<script src="engine/tools.js" defer></script>
+<script src="engine/controller.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

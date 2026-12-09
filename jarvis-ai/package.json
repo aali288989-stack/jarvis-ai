@@ -1,0 +1,18 @@
+{
+  "name": "jarvis-ai-stage2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "JARVIS AI Stage 2 — core intelligence engine (secure Node server + browser client)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node test/run.js",
+    "test:engine": "node test/engine.test.js",
+    "test:server": "node test/server.test.js",
+    "test:e2e": "node test/e2e.live.test.js",
+    "test:live": "node test/live.probe.js",
+    "test:ui": "node test/ui.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
