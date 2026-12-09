@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0a0204;display:flex;gap:10px;padding:10px}
+.box{position:relative;width:360px;height:360px;background:radial-gradient(circle at 50% 30%,#4a0a12,#0a0204);border-radius:16px;overflow:hidden}
+.box canvas{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div class="box"><canvas data-c3d="portrait"></canvas></div>
+<div class="box"><canvas data-c3d="portrait"></canvas></div>
+<script src="/jarvis/vendor/three.min.js"></script>
+<script src="/jarvis/jarvis3d.js"></script>
+<script>
+Jarvis3D.mountAll();
+Jarvis3D.setMode('serious');
+Jarvis3D.setSharingan(true);
+Jarvis3D.setState('idle');
+</script></body></html>

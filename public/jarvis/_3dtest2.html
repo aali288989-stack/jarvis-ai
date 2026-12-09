@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0a0204;display:flex;gap:10px;padding:10px;flex-wrap:wrap}
+.box{position:relative;width:420px;height:420px;background:radial-gradient(circle at 50% 30%,#4a0a12,#0a0204);border-radius:16px;overflow:hidden}
+.box.hero{width:640px;height:280px;background:radial-gradient(circle at 78% 30%,#7d0a13,#2a0509 46%,#0a0204)}
+.box.f{background:radial-gradient(circle at 50% 30%,#ffe6f0,#eed7e3 68%)}
+.box canvas{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div class="box"><canvas data-c3d="portrait"></canvas></div>
+<div class="box f"><canvas data-c3d="portrait"></canvas></div>
+<div class="box hero"><canvas data-c3d="hero"></canvas></div>
+<script src="/jarvis/vendor/three.min.js"></script>
+<script src="/jarvis/jarvis3d.js"></script>
+<script>
+Jarvis3D.mountAll();
+Jarvis3D.setMode('friendly');Jarvis3D.setState('idle');
+setTimeout(()=>{Jarvis3D.setMouth(.9);Jarvis3D.setState('speaking')},1200);
+</script></body></html>

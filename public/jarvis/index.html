@@ -315,8 +315,37 @@ nav#side{background:var(--side) center bottom/100% auto no-repeat,linear-gradien
  [data-theme=friendly] body:not(.nomo) .pf .av{animation:fbreathe 5.5s ease-in-out infinite}
  [data-theme=friendly] body:not(.nomo) .hb{animation:fglow 6s ease-in-out infinite}
  [data-theme=friendly] body:not(.nomo) .vs.normal .vbg::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#f9c6da 0 2.5px,transparent 3px),radial-gradient(circle,#f7b6cf 0 2px,transparent 3px),radial-gradient(circle,#fbd4e3 0 3px,transparent 4px);background-size:180px 180px,240px 240px,320px 320px;background-position:20% -10%,70% -20%,40% -30%;background-repeat:repeat;opacity:.55;animation:fpetalFall 11s linear infinite}
-}
+ }
+/* ================= 3D character layer ================= */
+.c3d{position:absolute;pointer-events:none;z-index:1}
+[data-c3d=hero]{top:0;right:0;width:54%;height:100%}
+[data-c3d=portrait]{inset:0;width:100%;height:100%}
+[data-c3d=voice]{inset:0;width:100%;height:100%;z-index:0}
+.hero .hv{z-index:3}.pcard .hv{z-index:3;position:relative}
+.pcard .c3d{z-index:1;left:26%;width:74%}
+.pcard .hv{max-width:64%;background:linear-gradient(90deg,#0b1a20cc,#0b1a2000 78%);border-radius:10px;padding:8px 10px}
+[data-theme=friendly] .pcard .hv{background:linear-gradient(90deg,#ffffffcc,#ffffff00 78%)}
+.pcard::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0b1a20cc 0,#0b1a2044 46%,transparent 72%)}
+[data-theme=friendly] .pcard::after{background:linear-gradient(90deg,#ffffffcc 0,#ffffff44 46%,transparent 72%)}
+body.has3d .pcard{background:linear-gradient(0deg,#0b1a20dd 0,#0b1a2000 46%),radial-gradient(circle at 50% 26%,#4a0a12 0,#140407 70%)}
+[data-theme=friendly] body.has3d .pcard{background:linear-gradient(0deg,#0b1a20aa 0,#0b1a2000 46%),radial-gradient(circle at 50% 26%,#ffe6f0 0,#eed7e3 68%)}
+body.has3d .hero.hb>img{opacity:0}
+body.has3d .hero.hb{background:radial-gradient(circle at 78% 30%,#7d0a13 0,#2a0509 46%,#0a0204 100%)}
+[data-theme=friendly] body.has3d .hero.hb{background:radial-gradient(circle at 78% 24%,#ffe3ee 0,#f4c8da 42%,#dcb9ca 100%)}
+body.has3d .pcard{background:radial-gradient(circle at 50% 28%,#4a0a12 0,#140407 70%)}
+[data-theme=friendly] body.has3d .pcard{background:radial-gradient(circle at 50% 28%,#ffe6f0 0,#eed7e3 68%)}
+body.has3d .pcard>img{opacity:0}
+body.has3d .vs .vbg>img{opacity:.32}
+body.has3d .vs .vbg{background:radial-gradient(circle at 50% 34%,#3a0a10 0,#0a0204 68%)}
+[data-theme=friendly] body.has3d .vs .vbg{background:radial-gradient(circle at 50% 30%,#fde6ef 0,#e9d7e2 62%,#d9c6d3 100%)}
+@media(max-width:700px){[data-c3d=hero]{width:62%}}
+.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.refgrid figure{margin:0}.refgrid img{display:block;width:100%;border-radius:12px;border:1px solid var(--l)}
+.refgrid figcaption{font-size:.78rem;color:var(--m);margin-top:4px}
 </style>
+<script src="/jarvis/vendor/three.min.js"></script>
+<script src="/jarvis/jarvis3d.js"></script>
+<script src="/jarvis/voice-sync.js"></script>
 <script>(function(){var v='wide';try{v=localStorage.getItem('jarvis.view')||'wide'}catch(e){}
 if(v==='wide'&&innerWidth<1200){var st=document.querySelector('style');st.textContent=st.textContent.replace(/\(min-width:\d+px\)/g,'(min-width:1px)').replace(/\(max-width:\d+px\)/g,'(max-width:0px)');window.__fit=function(){var d=document.documentElement,cw=d.clientWidth||innerWidth,z=cw/1212;d.style.zoom=z;d.dataset.zoom=z;d.style.setProperty('--z',z);for(var i=0;i<3;i++){var sw=d.scrollWidth;if(sw>cw+1){z*=cw/sw;d.style.zoom=z;d.dataset.zoom=z;d.style.setProperty('--z',z)}else break}};__fit();addEventListener('DOMContentLoaded',__fit);addEventListener('load',__fit);addEventListener('resize',__fit)}})();</script>
 </head>
@@ -336,7 +365,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date().toLocaleDateString('en-CA');
 const fmt=t=>new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
 const KEY='jarvis.proto',VER=1;
-const fresh=()=>({v:VER,tasks:[],notes:[],chat:[],archive:[],research:[],ideas:[],mnotes:'',log:[],avatar:null,set:{theme:'friendly',lang:'hinglish',tone:'concise',toast:true,speak:false,motion:true,serious:false,sharingan:false,shareLocked:true,modeV2:true}});
+const fresh=()=>({v:VER,tasks:[],notes:[],chat:[],archive:[],research:[],ideas:[],mnotes:'',log:[],avatar:null,set:{theme:'friendly',lang:'hinglish',tone:'concise',toast:true,speak:false,motion:true,serious:false,sharingan:false,shareLocked:true,modeV2:true,autoMode:true,sharinganSerious:true,overrideMin:10}});
 const S=fresh();let files=[],st='idle',mfilter='all';
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===VER){for(const k of Object.keys(S)){if(k==='set')Object.assign(S.set,d.set||{});else if(k in d&&typeof d[k]===typeof S[k]&&Array.isArray(d[k])===Array.isArray(S[k]))S[k]=d[k]}
  if(!S.set.modeV2){S.set.serious=false;S.set.sharingan=false;S.set.shareLocked=true;S.set.theme='friendly';S.set.modeV2=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}}catch(e){}}
@@ -355,19 +384,19 @@ const isFriendly=()=>!S.set.serious;
 const av=s=>`<span class="av" style="--s:${s}px"><img alt="JARVIS avatar" src="${esc(S.avatar||(isFriendly()?IMG.fface:IMG.face))}"></span>`;
 const hi=()=>S.set.lang!=='english';
 const SEC={
-home:()=>`<div class="hero hb"><img alt="" src="${IMG.hero}"><div class="hv"><h2 class="qt">“Silence is<br>my power.”</h2><p class="qs">— Itachi Uchiha</p></div></div>
+home:()=>`<div class="hero hb"><img alt="" src="${IMG.hero}"><canvas class="c3d" data-c3d="hero" aria-hidden="true"></canvas><div class="hv"><h2 class="qt">“Silence is<br>my power.”</h2><p class="qs">— Itachi Uchiha</p></div></div>
 <div class="stats" id="hk"></div>
 <div class="card qcard"><div class="row" style="justify-content:space-between"><h3>Quick Actions</h3><button class="btn ghost sm" data-a="menu">View All →</button></div><div class="qa" id="qa" style="margin:10px 0 0"></div></div>
 <div class="tri"><div class="card"><div class="row"><span class="c-r">${ic('bars')}</span><h3 style="flex:1">Productivity</h3><button class="btn ghost sm" data-a="go" data-id="tasks">View All →</button></div><div class="rg" id="hP" style="margin:10px 0"></div><button class="btn ghost addb" data-a="go" data-id="tasks">${ic('plus')} Add Task</button><h3 style="margin-top:12px">Today's Tasks</h3><div id="hT"></div></div>
 <div class="card"><div class="row"><span class="c-r">${ic('wave')}</span><h3>Voice Assistant</h3></div><div class="vp"><span class="ring dbl"><button class="mic" data-a="mic2" aria-label="Tap to speak">${ic('voice')}</button></span><b>Tap to speak</b><small id="hsub">Opens the voice screen and starts the mic.</small><div class="row" style="justify-content:center;gap:14px"><button class="rb" data-a="go" data-id="settings"><span>${ic('settings')}</span>Settings</button><button class="rb" data-a="soon" data-id="mode"><span>${ic('wave')}</span>Mode</button><button class="rb" data-a="mstop"><span>${ic('stop')}</span>Stop</button></div></div></div>
-<div class="card pcard"><img alt="" src="${IMG.port}"><div class="hv"><div><h3>JARVIS <em class="ai">AI</em></h3><small><span class="dot"></span>Version 2.0</small></div><div class="quote"><i>“Silence is my power.”</i><br><small>— Itachi Uchiha</small></div></div></div></div>
+<div class="card pcard"><img alt="" src="${IMG.port}"><canvas class="c3d" data-c3d="portrait" aria-hidden="true"></canvas><div class="hv"><div><h3>JARVIS <em class="ai">AI</em></h3><small><span class="dot"></span>Version 2.0</small></div><div class="quote"><i>“Silence is my power.”</i><br><small>— Itachi Uchiha</small></div></div></div></div>
 <div class="card"><h3>Quick command</h3><form id="qc" class="row"><input id="qci" maxlength="2000" placeholder="Type a command or question" aria-label="Quick command"><button class="btn">Send to chat</button></form></div>
 <p class="mut" style="margin:0 0 10px"><span id="greet"></span> · Real status of this prototype is in System status below.</p>
 <div class="grid" style="margin-bottom:12px"><div class="card"><h3>Upcoming tasks</h3><div id="hU"></div></div><div class="card"><h3>Recent activity</h3><div id="hL"></div></div><div class="card"><h3>Recent conversations</h3><div id="hC"></div></div></div>
 <div class="card"><h3>System status</h3><div id="hS"></div></div>`,
 chat:()=>`<div class="card"><div class="row">${av(40)}<div style="flex:1"><h2>Chat</h2><small id="chatSub">Replies are local demo replies — no AI model is connected.</small></div><button class="btn ghost sm" data-a="cnew">New conversation</button><button class="btn ghost sm" data-a="cclr">Clear</button></div></div>
 <div class="card"><div id="msgs" aria-live="polite"></div><p id="typing" class="mut" hidden>Processing locally…</p><form id="cf" class="row" style="margin-top:10px"><input id="ci" maxlength="2000" placeholder="Write a message" aria-label="Message"><button class="btn">Send</button></form><div class="err" id="cerr" role="alert"></div></div>`,
-voice:()=>`<div class="vs" id="vsc"><div class="vbg"><img alt="" src="${IMG.vbg}"><button class="chip" id="chL" data-a="ser" style="left:1.7%;top:1.68%;width:28.3%;height:8.0%"></button><button class="chip" id="chR" data-a="shar" style="left:74%;top:1.01%;width:24.4%;height:8.84%"></button><button class="vring" id="mic" data-a="mic" aria-label="Start listening" style="top:47.31%">${ic('voice')}</button><div class="vt" style="top:61.03%"><b id="vst">Ready</b><span id="vsub">Tap the mic to speak</span></div><div class="ban" style="top:74.07%;height:10.69%"><img class="l" alt="" src="${IMG.cloud}"><div><b>Dangerous Moment</b><small>Silent Moment...</small></div><img class="r" alt="" src="${IMG.cloud}"></div><div class="vbtn" style="top:89.39%;height:8.84%"><button data-a="mstop">${SQ} Stop</button><button class="go" data-a="mic">${PL} Start</button><button data-a="vstopsp">${SQ} Stop</button></div></div></div><div class="vm"><span id="mst">Microphone: not requested yet. It only turns on when you press the mic.</span><div id="vmsg" class="err"></div></div>
+voice:()=>`<div class="vs" id="vsc"><div class="vbg"><img alt="" src="${IMG.vbg}"><canvas class="c3d" data-c3d="voice" aria-hidden="true"></canvas><button class="chip" id="chL" data-a="ser" style="left:1.7%;top:1.68%;width:28.3%;height:8.0%"></button><button class="chip" id="chR" data-a="shar" style="left:74%;top:1.01%;width:24.4%;height:8.84%"></button><button class="vring" id="mic" data-a="mic" aria-label="Start listening" style="top:47.31%">${ic('voice')}</button><div class="vt" style="top:61.03%"><b id="vst">Ready</b><span id="vsub">Tap the mic to speak</span></div><div class="ban" style="top:74.07%;height:10.69%"><img class="l" alt="" src="${IMG.cloud}"><div><b>Dangerous Moment</b><small>Silent Moment...</small></div><img class="r" alt="" src="${IMG.cloud}"></div><div class="vbtn" style="top:89.39%;height:8.84%"><button data-a="mstop">${SQ} Stop</button><button class="go" data-a="mic">${PL} Start</button><button data-a="vstopsp">${SQ} Stop</button></div></div></div><div class="vm"><span id="mst">Microphone: not requested yet. It only turns on when you press the mic.</span><div id="vmsg" class="err"></div></div>
 <div class="card"><h3>Transcript</h3><p id="vtr" class="mut">Nothing yet.</p><h3 style="margin-top:10px">Reply (local demo)</h3><p id="vrp" class="mut">Nothing yet.</p></div>
 <div class="card"><h3>Text fallback</h3><form id="vf" class="row"><input id="vi" maxlength="2000" placeholder="Type instead of speaking" aria-label="Voice text fallback"><button class="btn">Send</button></form><small>Speech recognition in Chrome may send audio to the browser vendor's speech service. Spoken replies are optional (Settings).</small></div>`,
 tasks:()=>`<div class="card"><h2>Productivity</h2><div id="tp"></div></div>
@@ -396,7 +425,10 @@ settings:()=>`<div class="hero prof"><img alt="" src="${IMG.port}"><div class="h
 <label class="fld"><span>Screen layout (reloads the page)</span><select id="viewsel"><option value="wide">Same as design image (scaled to fit)</option><option value="phone">Phone-friendly (larger buttons)</option></select></label>
 <label class="fld c"><input type="checkbox" data-s="toast"><span>Show in-app notifications</span></label>
 <label class="fld c"><input type="checkbox" data-s="speak"><span>Speak replies aloud (voice screen)</span></label>
-<label class="fld c"><input type="checkbox" data-s="motion"><span>Animations</span></label></div>
+<label class="fld c"><input type="checkbox" data-s="motion"><span>Animations</span></label>
+<label class="fld c"><input type="checkbox" data-s="autoMode"><span>Automatic Friendly / Serious mode detection</span></label>
+<label class="fld c"><input type="checkbox" data-s="sharinganSerious"><span>Activate Sharingan automatically in Serious Mode</span></label>
+<label class="fld"><span>Explicit mode override duration (minutes)</span><input type="number" min="1" max="120" step="1" data-s="overrideMin" aria-label="Mode override minutes"></label></div>
 <div class="card"><h3>Assistant avatar</h3><p class="mut">A placeholder is used. Use only an image you have the right to use.</p><div class="row">${av(64)}<label class="btn ghost sm" style="display:inline-flex;align-items:center"><input type="file" id="avf" accept="image/*" hidden>Replace image</label><button class="btn ghost sm" data-a="avreset">Use placeholder</button></div><div class="err" id="averr"></div></div>
 <div class="card"><h3>Privacy &amp; local data</h3><p class="mut">Tasks, notes and chats are kept in this browser only (non-sensitive prototype data). No passwords or API keys are stored. Chrome voice input may use the browser vendor's speech service.</p><button class="btn ghost" data-a="wipe">Delete all local data</button></div>
 <div class="card"><h3>Integrations</h3><p class="mut" style="font-size:.9rem">Official OAuth connections. Status is read from the server configuration; nothing is marked connected until a real authorization exists.</p><div id="igList"><div class="empty">Loading integration status…</div></div></div>
@@ -411,6 +443,7 @@ settings:()=>`<div class="hero prof"><img alt="" src="${IMG.port}"><div class="h
 <div class="card"><h2>Connection Testing</h2><p class="mut" style="font-size:.9rem">Tests make a real request to the provider. Nothing is marked connected without a successful validation.</p><div class="row"><button class="btn sm" data-a="mp-testall" data-id="ai">Test all AI connections</button><button class="btn sm" data-a="mp-testall" data-id="tts">Test all voice connections</button></div><div id="mp-testlog" style="margin-top:10px"></div></div>
 <div class="card"><h2>Provider Status and Logs</h2><div id="mp-status"></div><h3 style="margin-top:14px">Recent provider events</h3><ul class="l" id="mp-logs"></ul></div>
 <div class="card"><h3>Account &amp; Security</h3><p class="mut" style="font-size:.9rem">Manage your JARVIS account, device biometrics, sessions and security activity.</p><div id="acct-body"><p class="mut">Open this section to load account status.</p></div></div>
+<div class="card"><h3>Design references</h3><p class="mut" style="font-size:.85rem">Normal/Friendly Mode and Serious Mode layouts used as the source of truth for this build.</p><div class="refgrid"><figure><img src="/jarvis/assets/reference/normal-friendly.png" alt="Normal/Friendly Mode reference"><figcaption>Normal / Friendly Mode</figcaption></figure><figure><img src="/jarvis/assets/reference/serious.png" alt="Serious Mode reference"><figcaption>Serious Mode</figcaption></figure></div></div>
 <div class="card"><h3>About JARVIS</h3><p class="mut">Stage 1 frontend prototype, schema v${VER}. The AI Status, Premium and Quick-Action tiles on the dashboard are visual design previews, not working integrations. Itachi-inspired direction; the avatar is an original placeholder, not an official asset. Voice is not a copy of any actor's voice. AI, accounts, cloud sync, live market data, device control and APK packaging are future stages.</p></div>`};
 /* ---------- shell ---------- */
 function build(){
@@ -420,7 +453,7 @@ function build(){
  $('#main').innerHTML=NAV.map(([k])=>`<section id="s-${k}" hidden>${SEC[k]()}</section>`).join('');
 }
 function go(k){$$('main>section').forEach(s=>s.hidden=s.id!=='s-'+k);$$('[data-a=go]').forEach(b=>b.dataset.id===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#side').classList.remove('open');$('#scrim').classList.remove('on');scrollTo(0,0);refresh()}
-function setState(s){st=s;document.body.dataset.state=s;const hs=$('#hsub');if(hs)hs.textContent=s==='listening'?'JARVIS is listening…':s==='processing'?(typeof mpAiReady==='function'&&mpAiReady()?'Processing…':'Processing (local demo)…'):'Opens the voice screen and starts the mic.';const m={idle:['Ready','Tap the mic to speak'],listening:['Listening...','Speak Now'],processing:['Processing...','Local demo reply'],speaking:['Speaking...','JARVIS is replying']};const e=$('#vst');if(e){e.textContent=m[s][0];const e2=$('#vsub');if(e2)e2.textContent=m[s][1]}const t=$('#typing');if(t)t.hidden=s!=='processing'}
+function setState(s){st=s;document.body.dataset.state=s;try{window.Jarvis3D&&Jarvis3D.setState(s)}catch(e){}const hs=$('#hsub');if(hs)hs.textContent=s==='listening'?'JARVIS is listening…':s==='processing'?(typeof mpAiReady==='function'&&mpAiReady()?'Processing…':'Processing (local demo)…'):'Opens the voice screen and starts the mic.';const m={idle:['Ready','Tap the mic to speak'],listening:['Listening...','Speak Now'],processing:['Processing...','Local demo reply'],speaking:['Speaking...','JARVIS is replying']};const e=$('#vst');if(e){e.textContent=m[s][0];const e2=$('#vsub');if(e2)e2.textContent=m[s][1]}const t=$('#typing');if(t)t.hidden=s!=='processing'}
 /* ---------- chat ---------- */
 function demo(q){const h=hi(),l=q.toLowerCase(),fr=!S.set.serious;let a;
  if(/task|kaam|todo/.test(l))a=h?(fr?'Bilkul, kaam ke liye Productivity section khol lijiye — add, edit aur complete sab yahin local chalta hai.':'Tasks ke liye Productivity section use karo; add, edit aur complete sab local chalta hai.'):(fr?'Of course — use the Productivity section for tasks; add, edit and complete all work locally.':'Use the Productivity section for tasks; add, edit and complete all work locally.');
@@ -430,7 +463,8 @@ function demo(q){const h=hi(),l=q.toLowerCase(),fr=!S.set.serious;let a;
  if(S.set.tone==='detailed')a+=h?' Asli jawab ke liye aage ke stage mein secure backend aur provider chahiye.':' Real answers need a secure backend and a provider in a later stage.';
  return a}
 async function send(text){text=text.trim();const e=$('#cerr');e.textContent='';if(!text){e.textContent='Type a message first.';return null}if(text.length>2000){e.textContent='Message is too long (max 2000 characters).';return null}
- const intent=modeIntent(text);applyIntent(intent);
+ const intent=modeIntent(text);
+ if(!applyIntent(intent)){const am=autoModeDetect(text);if(am==='serious'){setSerious(true);toast(hi()?'Gambhir context detected — Serious Mode on.':'Serious context detected — Serious Mode on.')}else if(am==='friendly'){setFriendly(true);toast(hi()?'Friendly Mode on.':'Friendly Mode on.')}}
  if(intent==='off'||intent==='on'){
   const ack=intent==='off'?(hi()?'Theek hai. Normal Mode on (friendly), Sharingan off. Main bilkul shaant hoon.':'Understood. Normal Mode on (friendly), Sharingan off. I am calm.'):(hi()?'Serious Mode on. Sharingan active. Main focused hoon.':'Serious Mode on. Sharingan active. I am focused.');
   S.chat.push({r:'u',t:text,ts:Date.now()});S.chat.push({r:'a',t:ack,ts:Date.now(),p:null});save();setState('idle');refresh();return ack;
@@ -454,8 +488,8 @@ function micStart(){const m=$('#vmsg');m.textContent='';if(!SR){m.textContent='S
  rec.onerror=e=>{setState('idle');if(e.error==='not-allowed'||e.error==='service-not-allowed'){mstat('permission denied');m.textContent='Microphone permission was denied. Allow it in browser settings or use the text box.'}else if(e.error==='no-speech'){mstat('off');m.textContent='No speech heard. Try again.'}else{mstat('off');m.textContent='Voice error: '+e.error}};
  rec.onend=()=>{if(st==='listening')setState('idle');if(!/denied/.test($('#mst').textContent))mstat('off')};
  rec.start()}catch(x){m.textContent='Could not start the microphone.';setState('idle')}}
-function micStop(){try{rec&&rec.stop()}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel();setState('idle');mstat('off')}
-function voice(t){$('#vtr').textContent=t;send(t).then(async r=>{if(!r)return;$('#vrp').textContent=r;if(!S.set.speak)return;const played=await mpSpeak(r);if(!played){if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(r);u.lang=hi()?'hi-IN':'en-IN';u.onstart=()=>setState('speaking');u.onend=u.onerror=()=>setState('idle');speechSynthesis.cancel();speechSynthesis.speak(u)}else setState('idle')}})}
+function micStop(){try{rec&&rec.stop()}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel();try{window.JarvisVoice&&JarvisVoice.stopSynthetic()}catch(e){}setState('idle');mstat('off')}
+function voice(t){$('#vtr').textContent=t;send(t).then(async r=>{if(!r)return;$('#vrp').textContent=r;if(!S.set.speak)return;const played=await mpSpeak(r);if(!played){if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(r);u.lang=hi()?'hi-IN':'en-IN';u.onstart=()=>{setState('speaking');try{window.JarvisVoice&&JarvisVoice.startSynthetic()}catch(e){}};u.onend=u.onerror=()=>{try{window.JarvisVoice&&JarvisVoice.stopSynthetic()}catch(e){}setState('idle')};speechSynthesis.cancel();speechSynthesis.speak(u)}else setState('idle')}})}
 /* ---------- helpers ---------- */
 function dlg(title,body,ok,label){const d=$('#dlg');d.innerHTML=`<form method="dialog"><h3>${esc(title)}</h3><div>${body}</div><div class="row" style="margin-top:12px;justify-content:flex-end">${ok?`<button class="btn" value="ok">${esc(label||'Confirm')}</button>`:''}<button type="button" class="btn ghost" onclick="this.closest('dialog').close()">${ok?'Cancel':'Close'}</button></div></form>`;d.onclose=()=>{if(d.returnValue==='ok'&&ok)ok(d)};d.returnValue='';d.showModal()}
 const sure=(m,fn)=>dlg('Please confirm','<p>'+esc(m)+'</p>',fn,'Yes, delete');
@@ -468,8 +502,9 @@ const ds=()=>[...S.tasks].sort((a,b)=>pr[a.p]-pr[b.p]||(a.d||'9').localeCompare(
 const MK=[['Sample Index',[100,104,102,108,106,112,110,115]],['Sample Stock',[50,49,52,51,47,48,46,49]],['Sample Currency',[1.1,1.12,1.11,1.09,1.1,1.13,1.12,1.14]],['Sample Commodity',[70,72,71,68,69,66,67,65]]];let mk=0;
 const PV=[['Local demo engine','Rule-based placeholder replies','Demo only'],['Google Gemini','Planned: chat and summaries','Not configured'],['OpenAI','Planned: chat and reasoning','Not configured'],['OpenRouter','Planned: multi-model routing and fallback','Planned integration'],['Grok','Planned: chat','Not connected'],['Other providers','Planned: any official API via the backend','Planned integration']];
 /* ---------- friendly / serious mode control ---------- */
-function setFriendly(){S.set.serious=false;S.set.sharingan=false;S.set.shareLocked=true;save()}
-function setSerious(){S.set.serious=true;S.set.sharingan=true;S.set.shareLocked=false;save()}
+const MODE={pending:0,pendingAt:0,lastAutoAt:0,lastSwitchAt:0,overrideUntil:0};
+function setFriendly(auto){S.set.serious=false;S.set.sharingan=false;S.set.shareLocked=true;if(!auto)MODE.overrideUntil=Date.now()+Math.max(1,+S.set.overrideMin||10)*60000;MODE.pending=0;MODE.lastSwitchAt=Date.now();save()}
+function setSerious(auto){S.set.serious=true;S.set.sharingan=S.set.sharinganSerious!==false;S.set.shareLocked=false;if(!auto)MODE.overrideUntil=Date.now()+Math.max(1,+S.set.overrideMin||10)*60000;MODE.pending=0;MODE.lastSwitchAt=Date.now();save()}
 function modeIntent(t){
  const x=' '+String(t).toLowerCase()+' ';
  const off=/(sharingan\s*(off|band|bandh|बंद|बन्द))|(share?ringan\s*off)|(normal\s*mode)|(friendly\s*mode)|(exit\s*serious)|(serious\s*mode\s*(off|band|bandh|बंद|बन्द))|(शांत\s*मोड)|(शेयरिंगन\s*बंद)|(सामान्य\s*मोड)/;
@@ -478,10 +513,48 @@ function modeIntent(t){
  if(on.test(x))return 'on';
  return null;
 }
+const SERIOUS_STRONG=/(emergency|urgent|danger|crisis|accident|hospital|injur|bleed|attack|threat|police|legal case|court|hacked|leak(ed|ing)?|blackmail|suicid|self[- ]?harm|panic|chest pain|serious problem|grave|life[- ]?threatening|मदद|इमरजेंसी|खतरा|हमला|पुलिस|अस्पताल|बीमार|चोट|मौत|आत्महत्या|धमकी|गंभीर समस्या)/;
+const SERIOUS_SOFT=/(deadline|exam tomorrow|interview|financial loss|money lost|loss|decision|analy[sz]e|report|diagnos|strategy|risk|focus|plan carefully|important|priority|परीक्षा|नुकसान|फैसला|जरूरी|महत्वपूर्ण|योजना|विश्लेषण|जोखिम)/;
+const FRIENDLY_STRONG=/(joke|funny|laugh|haha|lol|good morning|good night|hello|hey|hi |thanks|thank you|love you|movie|song|music|game|weather|food|recipe|मजाक|हंसी|हँसी|नमस्ते|धन्यवाद|शुक्रिया|फिल्म|गाना|संगीत|खाना|मौसम|दोस्त)/;
+function autoScore(t){
+ const raw=String(t||'').toLowerCase();
+ const x=' '+raw.replace(/[!?।]+/g,' ').replace(/\s+/g,' ')+' ';
+ let score=0;
+ if(SERIOUS_STRONG.test(x))score+=0.9;
+ else if(SERIOUS_SOFT.test(x))score+=0.5;
+ if(FRIENDLY_STRONG.test(x))score-=0.65;
+ if(/\b(please|kindly|help me)\b/.test(x)&&SERIOUS_STRONG.test(x))score+=0.05;
+ return Math.max(0,Math.min(1,score));
+}
+function autoModeDetect(text){
+ if(S.set.autoMode===false)return null;
+ if(Date.now()<MODE.overrideUntil)return null;
+ if(Date.now()-MODE.lastSwitchAt<20000)return null;
+ const score=autoScore(text);
+ if(score>=0.85){
+  if(!S.set.serious)return 'serious';
+  return null;
+ }
+ if(score>=0.6){
+  if(Date.now()-MODE.pendingAt>120000)MODE.pending=0;
+  MODE.pending++;MODE.pendingAt=Date.now();
+  if(MODE.pending>=2&&!S.set.serious){MODE.pending=0;return 'serious'}
+  return null;
+ }
+ if(score<=0.05){
+  if(S.set.serious){
+   if(Date.now()-MODE.pendingAt>120000)MODE.pending=0;
+   MODE.pending++;MODE.pendingAt=Date.now();
+   if(MODE.pending>=2){MODE.pending=0;return 'friendly'}
+  }
+  return null;
+ }
+ MODE.pending=0;
+ return null;
+}
 function applyIntent(intent){
- if(intent==='off'){setFriendly();return true}
- if(intent==='on'){setSerious();return true}
- // Serious Mode is NEVER auto-activated. Only an explicit owner command ('on') may enable it.
+ if(intent==='off'){setFriendly(false);return true}
+ if(intent==='on'){setSerious(false);return true}
  return false;
 }
 function applyFriendly(){
@@ -497,6 +570,7 @@ function applyFriendly(){
  document.documentElement.style.setProperty('--side','url('+(friendly?IMG.fside:IMG.side)+')');
  const ag=$('#authgate .ag-bg');if(ag)ag.style.backgroundImage="url('"+(friendly?IMG.fvbg:IMG.vbg)+"')";
  if(!S.avatar)$$('.av img').forEach(im=>{const s=friendly?IMG.fface:IMG.face;if(im.getAttribute('src')!==s)im.setAttribute('src',s)});
+ try{window.Jarvis3D&&Jarvis3D.setMode(friendly?'friendly':'serious');window.Jarvis3D&&Jarvis3D.setSharingan(!!(S.set.sharingan&&S.set.serious));window.Jarvis3D&&Jarvis3D.mountAll()}catch(e){}
 }
 /* ---------- render ---------- */
 function refresh(){
@@ -542,7 +616,7 @@ function refresh(){
 }
 /* ---------- events ---------- */
 const A={
-go:id=>go(id),ser:()=>{if(S.set.serious)setFriendly();else setSerious();refresh()},shar:()=>{if(S.set.sharingan&&S.set.serious)setFriendly();else setSerious();refresh()},vstopsp:()=>{try{speechSynthesis.cancel()}catch(e){}setState('idle')},mic2:()=>{go('voice');micStart()},soon:id=>{if(id==='premium'){dlg('Premium','<p><b>No subscription or payment system is implemented in this build.</b></p><p>There are no plans, no checkout and no entitlement checks, so Premium cannot be activated. Nothing is charged and no premium features are unlocked.</p>');return}const t={video:'Create Video',image:'Generate Image',web:'Research Web',mode:'Voice modes'}[id]||'This feature';dlg('Not implemented','<p><b>'+esc(t)+'</b> is not implemented in this prototype. It needs a secure backend and a provider (API key + permission) before it can produce real output.</p>')},menu:()=>{$('#side').classList.add('open');$('#scrim').classList.add('on')},
+go:id=>go(id),ser:()=>{if(S.set.serious)setFriendly();else setSerious();refresh()},shar:()=>{if(S.set.sharingan&&S.set.serious)setFriendly();else setSerious();refresh()},vstopsp:()=>{try{speechSynthesis.cancel()}catch(e){}try{window.JarvisVoice&&JarvisVoice.stopSynthetic()}catch(e){}setState('idle')},mic2:()=>{go('voice');micStart()},soon:id=>{if(id==='premium'){dlg('Premium','<p><b>No subscription or payment system is implemented in this build.</b></p><p>There are no plans, no checkout and no entitlement checks, so Premium cannot be activated. Nothing is charged and no premium features are unlocked.</p>');return}const t={video:'Create Video',image:'Generate Image',web:'Research Web',mode:'Voice modes'}[id]||'This feature';dlg('Not implemented','<p><b>'+esc(t)+'</b> is not implemented in this prototype. It needs a secure backend and a provider (API key + permission) before it can produce real output.</p>')},menu:()=>{$('#side').classList.add('open');$('#scrim').classList.add('on')},
 tdone:id=>{const t=S.tasks.find(x=>x.id===id);if(t){t.done=!t.done;log((t.done?'Completed: ':'Reopened: ')+t.t);save();refresh()}},
 tedit:id=>{const t=S.tasks.find(x=>x.id===id);if(!t)return;dlg('Edit task',`<label class="fld"><span>Title</span><input id="et" maxlength="140" value="${esc(t.t)}"></label><label class="fld"><span>Priority</span><select id="ep">${['high','medium','low'].map(p=>`<option ${p===t.p?'selected':''}>${p}</option>`).join('')}</select></label><label class="fld"><span>Due date</span><input type="date" id="ed" value="${esc(t.d||'')}"></label>`,d=>{const v=$('#et',d).value.trim();if(!v){toast('Title cannot be empty.',1);return}t.t=v;t.p=$('#ep',d).value;t.d=$('#ed',d).value;log('Edited task: '+v);save();refresh()},'Save')},
 tdel:id=>sure('Delete this task?',()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();refresh()}),
@@ -993,7 +1067,9 @@ async function mpTestAll(kind){
  }catch(e){if(box)box.innerHTML='<p class="err">'+esc(e.message)+'</p>';toast(e.message,1)}
 }
 function mpAudioPlay(base64,mime){
- return new Promise(res=>{try{const a=new Audio('data:'+(mime||'audio/mpeg')+';base64,'+base64);a.onplay=()=>setState('speaking');a.onended=()=>{setState('idle');res(true)};a.onerror=()=>{setState('idle');res(false)};a.play().catch(()=>{setState('idle');res(false)})}catch(e){res(false)}});
+ return new Promise(res=>{try{const a=new Audio('data:'+(mime||'audio/mpeg')+';base64,'+base64);let stopMouth=null;try{stopMouth=window.JarvisVoice?JarvisVoice.attachAudio(a):null}catch(e){}
+ const done=v=>{try{stopMouth&&stopMouth()}catch(e){}setState('idle');res(v)};
+ a.onplay=()=>setState('speaking');a.onended=()=>done(true);a.onerror=()=>done(false);a.play().catch(()=>done(false))}catch(e){res(false)}});
 }
 async function mpSpeak(text){
  try{const r=await japi('/api/jarvis/tts/speak',{method:'POST',body:{text:String(text).slice(0,2000)}});const out=r.result;if(r.status&&r.status.tts){MP.status=r.status;MP.tts=r.status.tts.connections||MP.tts;mpRender()}if(out&&out.ok&&out.audioBase64)return await mpAudioPlay(out.audioBase64,out.mime);return false}
@@ -1606,5 +1682,5 @@ const Auth = (function () {
 })();
 
 /* auth gate boot */
-load();build();applyFriendly();Auth.init();
+load();build();applyFriendly();try{window.Jarvis3D&&Jarvis3D.mountAll();window.Jarvis3D&&Jarvis3D.setState('idle')}catch(e){}Auth.init();
 </script></body></html>
