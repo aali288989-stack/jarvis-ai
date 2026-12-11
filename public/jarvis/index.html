@@ -346,6 +346,7 @@ body.has3d .vs .vbg{background:radial-gradient(circle at 50% 34%,#3a0a10 0,#0a02
 <script src="/jarvis/vendor/three.min.js"></script>
 <script src="/jarvis/jarvis3d.js"></script>
 <script src="/jarvis/voice-sync.js"></script>
+<script src="/jarvis/mode-engine.js"></script>
 <script>(function(){var v='wide';try{v=localStorage.getItem('jarvis.view')||'wide'}catch(e){}
 if(v==='wide'&&innerWidth<1200){var st=document.querySelector('style');st.textContent=st.textContent.replace(/\(min-width:\d+px\)/g,'(min-width:1px)').replace(/\(max-width:\d+px\)/g,'(max-width:0px)');window.__fit=function(){var d=document.documentElement,cw=d.clientWidth||innerWidth,z=cw/1212;d.style.zoom=z;d.dataset.zoom=z;d.style.setProperty('--z',z);for(var i=0;i<3;i++){var sw=d.scrollWidth;if(sw>cw+1){z*=cw/sw;d.style.zoom=z;d.dataset.zoom=z;d.style.setProperty('--z',z)}else break}};__fit();addEventListener('DOMContentLoaded',__fit);addEventListener('load',__fit);addEventListener('resize',__fit)}})();</script>
 </head>
@@ -365,10 +366,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date().toLocaleDateString('en-CA');
 const fmt=t=>new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
 const KEY='jarvis.proto',VER=1;
-const fresh=()=>({v:VER,tasks:[],notes:[],chat:[],archive:[],research:[],ideas:[],mnotes:'',log:[],avatar:null,set:{theme:'friendly',lang:'hinglish',tone:'concise',toast:true,speak:false,motion:true,serious:false,sharingan:false,shareLocked:true,modeV2:true,autoMode:true,sharinganSerious:true,overrideMin:10}});
+const fresh=()=>({v:VER,tasks:[],notes:[],chat:[],archive:[],research:[],ideas:[],mnotes:'',log:[],avatar:null,set:{theme:'friendly',lang:'hinglish',tone:'concise',toast:true,speak:false,motion:true,autoMode:true}});
 const S=fresh();let files=[],st='idle',mfilter='all';
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===VER){for(const k of Object.keys(S)){if(k==='set')Object.assign(S.set,d.set||{});else if(k in d&&typeof d[k]===typeof S[k]&&Array.isArray(d[k])===Array.isArray(S[k]))S[k]=d[k]}
- if(!S.set.modeV2){S.set.serious=false;S.set.sharingan=false;S.set.shareLocked=true;S.set.theme='friendly';S.set.modeV2=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===VER){for(const k of Object.keys(S)){if(k==='set')Object.assign(S.set,d.set||{});else if(k in d&&typeof d[k]===typeof S[k]&&Array.isArray(d[k])===Array.isArray(S[k]))S[k]=d[k]}}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save locally (storage full or blocked).',1)}}
 let tt;function toast(m,f){if(!f&&!S.set.toast)return;const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
 function log(t){S.log.unshift({t,ts:Date.now()});S.log=S.log.slice(0,15)}
