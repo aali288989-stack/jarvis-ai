@@ -3,7 +3,7 @@
   "templateName": "custom",
   "projectDependencies": [
     {
-      "name": "Install Root Dependencies",
+      "name": "Install Dependencies",
       "command": "bun install --frozen-lockfile"
     },
     {
@@ -50,8 +50,7 @@
     "ideavo-server.log",
     "ideavo-build.log",
     ".next-docs",
-    "jarvis-ai/node_modules",
-    "jarvis-ai/bun.lock"
+    "jarvis-ai/node_modules"
   ],
   "packageManager": "bun",
   "envPaths": [
