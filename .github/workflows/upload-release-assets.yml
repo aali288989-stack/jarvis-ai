@@ -1,0 +1,44 @@
+name: Upload final deliverables
+
+on:
+  push:
+    branches:
+      - release-assets-upload
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch, verify, and upload deliverables
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          fetch() {
+            local page="$1" out="$2" dl
+            dl=$(curl -fsSL --retry 3 --max-time 60 "$page" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -1)
+            test -n "$dl"
+            curl -fsSL --retry 3 --max-time 300 -o "dist/$out" "$dl"
+          }
+          fetch "https://tmpfiles.org/wNAf42vsAPK4/jarvis_complete_source.zip" "JARVIS_COMPLETE_SOURCE.zip"
+          fetch "https://tmpfiles.org/wTAF4dvDARWq/jarvis_final_signed.apk" "JARVIS_FINAL_SIGNED.apk"
+          fetch "https://tmpfiles.org/wZA14QvLA17s/security_remediation_report.md" "SECURITY_REMEDIATION_REPORT.md"
+          fetch "https://tmpfiles.org/wWAd4XvLAlXA/admin_master_guide.md" "ADMIN_MASTER_GUIDE.md"
+          fetch "https://tmpfiles.org/wsA94fv3AKbt/owner_setup_guide.md" "OWNER_SETUP_GUIDE.md"
+          fetch "https://tmpfiles.org/wgAR4jvEAHjD/apk_installation_guide.md" "APK_INSTALLATION_GUIDE.md"
+          fetch "https://tmpfiles.org/wSAg4PvHALa2/sha256_checksums.txt" "SHA256_CHECKSUMS.txt"
+          printf '%s\n' \
+            'c8e6fe0ca78c8ce3b2a9799db5ef87153cfcc1b93c270e14aed4d77de435726d  JARVIS_COMPLETE_SOURCE.zip' \
+            '9434127b208052f2b50e5da14560fac9036f48f0b270cc81d1bc909018789be2  JARVIS_FINAL_SIGNED.apk' \
+            'fa5eed20d8bd37a41a1a93da96d127d4475f2efe87aa1c4b38bcac1aa3d854f5  SECURITY_REMEDIATION_REPORT.md' \
+            '577962d5c5a05ca67a65e6dbb24081475f6ac0bc45a8dff986e05154d33fa4cc  ADMIN_MASTER_GUIDE.md' \
+            'c779a2944f5f71833c4404b7e1fb048416237fbf3b46a6d277c6eba362b9010b  OWNER_SETUP_GUIDE.md' \
+            '4759ddef1a08863d3f90903e9f05cbd875d3bcb74bd41c94c815ec948c2f50f2  APK_INSTALLATION_GUIDE.md' \
+            > expected.sha256
+          (cd dist && sha256sum -c ../expected.sha256)
+          gh release upload v1.0.1-deliverables dist/* --clobber
